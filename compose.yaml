@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: carboniq
+      POSTGRES_USER: carboniq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - carbon_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U carboniq -d carboniq"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  ml:
+    build: ./ml_service
+    environment:
+      ML_SECRET: ${ML_SECRET:?Set ML_SECRET}
+    expose: ["8000"]
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+      ml:
+        condition: service_started
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      ML_SECRET: ${ML_SECRET:?Set ML_SECRET}
+      ML_URL: http://ml:8000
+      ALLOW_INTERNAL_HTTP: "true"
+      BOOTSTRAP_EMAIL: ${BOOTSTRAP_EMAIL:?Set BOOTSTRAP_EMAIL}
+      BOOTSTRAP_PASSWORD: ${BOOTSTRAP_PASSWORD:?Set BOOTSTRAP_PASSWORD}
+      FACTORY_NAME: ${FACTORY_NAME:-Industrial facility}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8081,http://127.0.0.1:8081}
+    ports: ["127.0.0.1:8080:8080"]
+volumes:
+  carbon_data:
+

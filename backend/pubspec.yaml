@@ -1,0 +1,13 @@
+name: carbon_lens_backend
+description: Dart carbon intelligence API
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  excel: ^4.0.6
+  dart_frog: ^1.2.0
+  shelf: ^1.4.2
+  postgres: ^3.5.0
+  dart_jsonwebtoken: ^3.0.0
+  crypto: ^3.0.6
+  pdf: ^3.11.0
+  http: ^1.2.0

@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+**/.dart_tool/
+**/build/
+**/__pycache__/
+**/.venv/
+*.log
+*.pyc
+.local-runtime/
+
+
+**/config/passwords.yaml
+**/.scloud/
+
